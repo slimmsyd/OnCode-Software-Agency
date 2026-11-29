@@ -4,9 +4,9 @@ import { WORK_PROJECTS } from "@/app/work/projects";
 const EXCLUDED = new Set(["POS Web Extension"]);
 
 const CLIENTS = [
-  ...WORK_PROJECTS.map((project) => project.title).filter(
-    (title) => !EXCLUDED.has(title)
-  ),
+  ...WORK_PROJECTS.map((project) =>
+    project.key === "dr-umar-live" ? "Dr Umar" : project.title,
+  ).filter((title) => !EXCLUDED.has(title)),
   "Constellation Energy",
 ];
 
