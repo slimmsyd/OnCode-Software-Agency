@@ -32,6 +32,7 @@ const NAV_ITEMS: {
   children?: typeof RESOURCE_LINKS;
 }[] = [
   { label: "Services", id: "services" },
+  { label: "Creators", id: "creator-distribution", href: "/creator-distribution" },
   { label: "How we start", id: "audit" },
   { label: "Work", id: "work", href: "/work" },
   { label: "Resources", id: "resources", children: RESOURCE_LINKS },
@@ -117,7 +118,7 @@ export default function HomeNavigation({ variant = "home" }: HomeNavigationProps
             </Link>
           )}
 
-          <div className="hidden items-center gap-7 lg:flex">
+          <div className="hidden items-center gap-6 lg:flex xl:gap-7">
             {NAV_ITEMS.map((it) =>
               it.children ? (
                 <div key={it.id} ref={resourcesRef} className="relative">

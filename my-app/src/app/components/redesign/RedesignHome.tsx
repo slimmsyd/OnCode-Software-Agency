@@ -5,6 +5,7 @@ import Hero from "./Hero";
 import HeroProofBand from "./HeroProofBand";
 import AuditSection from "./AuditSection";
 import ServicesSection from "./ServicesSection";
+import CreatorDistributionSection from "./creator-distribution/CreatorDistributionSection";
 import WorkSection from "./WorkSection";
 import CaseStudy from "./CaseStudy";
 import Process from "./Process";
@@ -19,6 +20,9 @@ import IntroGate from "./IntroGate";
 import Testimonials from "../Testimonials";
 import NewsletterPopup from "../newsletter/NewsletterPopup";
 
+/** Tint Labs sits too close to Creator Distribution and reads as the same offer. */
+const SHOW_CASE_STUDY = false;
+
 // OnCode homepage redesign: diagnostic-first assembly.
 export default function RedesignHome() {
   return (
@@ -30,7 +34,8 @@ export default function RedesignHome() {
       <WorkSection />
       <AuditSection />
       <ServicesSection />
-      <CaseStudy />
+      <CreatorDistributionSection />
+      {SHOW_CASE_STUDY && <CaseStudy />}
       <Process />
       <Founder />
       <SubstackSection />

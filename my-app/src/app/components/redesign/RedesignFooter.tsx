@@ -49,6 +49,13 @@ export default function RedesignFooter() {
         </Link>
 
         <Link
+          href="/creator-distribution"
+          className="w-fit cursor-pointer text-[15px] font-medium text-black underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+        >
+          Creator distribution
+        </Link>
+
+        <Link
           href="/ai-automation-local-business"
           className="w-fit cursor-pointer text-[15px] font-medium text-black underline-offset-4 transition-colors duration-200 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
         >
