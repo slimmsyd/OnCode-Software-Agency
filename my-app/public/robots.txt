@@ -1,17 +1,25 @@
 User-agent: *
 Allow: /
-
-# Disallow admin/private areas
 Disallow: /api/
 Disallow: /onboarding/
-Disallow: /_next/
 Disallow: /admin/
 
-# Allow specific API endpoints that should be crawlable (if any)
-# Allow: /api/blog
+# AI search and assistant crawlers: allowed on purpose, including GPTBot.
+# Search and live-fetch agents stay allowed so AI answers can cite OnCode.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /onboarding/
+Disallow: /admin/
 
-# Sitemap location  
 Sitemap: https://www.0ncode.com/sitemap.xml
-
-# Crawl delay (optional - helps prevent server overload)
-Crawl-delay: 1
+Sitemap: https://www.0ncode.com/video-sitemap.xml

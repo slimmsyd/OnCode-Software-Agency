@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     title: "OnCode | AI Consultation Agency",
     description: OG_DESCRIPTION,
     images: [OG_IMAGE.url],
-    creator: "@OnCodeAgency",
+    creator: "@OncodeAI",
   },
   // Self-canonicals are set per page. Do not set a sitewide homepage canonical here.
   icons: {

@@ -58,3 +58,30 @@ export function trackVslProgress(
 export function trackVslComplete(videoName: string, params?: AnalyticsParams) {
   emit("vsl_complete", { video_name: videoName, ...params });
 }
+
+export function trackVideoPlay(
+  videoSlug: string,
+  source = "video_page",
+  params?: AnalyticsParams,
+) {
+  emit("video_play", { video_slug: videoSlug, source, ...params });
+}
+
+export function trackVideoChapter(
+  videoSlug: string,
+  seconds: number,
+  params?: AnalyticsParams,
+) {
+  emit("video_chapter_click", {
+    video_slug: videoSlug,
+    seconds,
+    ...params,
+  });
+}
+
+export function trackVideoTranscript(
+  videoSlug: string,
+  params?: AnalyticsParams,
+) {
+  emit("video_transcript_open", { video_slug: videoSlug, ...params });
+}

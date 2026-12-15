@@ -81,6 +81,8 @@ export const AREA_SERVED: Record<string, unknown>[] = [
 ];
 
 const SAME_AS = [
+  "https://www.youtube.com/@OncodeAI",
+  "https://www.linkedin.com/in/sydney-sanders-engineer/",
   "https://substack.com/@promptimusprime",
   "https://0ncode.substack.com/",
   "https://x.com/OnCodeAgency",

@@ -14,6 +14,16 @@ const RESOURCE_LINKS = [
     detail: "Tools and guides we packaged for operators.",
   },
   {
+    href: "/videos",
+    label: "Videos",
+    detail: "Walkthroughs on AI agents, clipping, and Services as Software.",
+  },
+  {
+    href: "/creator-distribution",
+    label: "Creators",
+    detail: "Automated clipping and distribution for creator archives.",
+  },
+  {
     href: "/ai-automation-local-business",
     label: "AI for small businesses",
     detail: "How an engagement runs for shops and offices in the DMV.",
@@ -32,7 +42,7 @@ const NAV_ITEMS: {
   children?: typeof RESOURCE_LINKS;
 }[] = [
   { label: "Services", id: "services" },
-  { label: "Creators", id: "creator-distribution", href: "/creator-distribution" },
+  { label: "Videos", id: "videos", href: "/videos" },
   { label: "How we start", id: "audit" },
   { label: "Work", id: "work", href: "/work" },
   { label: "Resources", id: "resources", children: RESOURCE_LINKS },
