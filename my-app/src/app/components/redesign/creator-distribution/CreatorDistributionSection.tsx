@@ -1,6 +1,13 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { Play } from "lucide-react";
+import {
+  FLAGSHIP_VIDEO_PATH,
+  FLAGSHIP_VIDEO_PROOF_LINE,
+  FLAGSHIP_VIDEO_THUMBNAIL,
+} from "@/app/videos/featured-video";
 import { trackCtaClick } from "@/lib/analytics";
 import { sharpButtonClass } from "../sharp-button";
 import {
@@ -164,6 +171,38 @@ export default function CreatorDistributionSection() {
             Snapshot from {PILOT_SNAPSHOT.dateRange}. Organic short-form
             distribution only.
           </p>
+
+          <Link
+            href={FLAGSHIP_VIDEO_PATH}
+            onClick={() =>
+              trackCtaClick("creator_home_video", { source: "home_band" })
+            }
+            className="group mt-6 flex items-center gap-4 border border-white/20 p-3 transition-colors duration-200 hover:bg-white/[0.06] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <span className="relative block aspect-video w-[112px] shrink-0 overflow-hidden border border-white/15 bg-black">
+              <Image
+                src={FLAGSHIP_VIDEO_THUMBNAIL}
+                alt=""
+                fill
+                sizes="112px"
+                className="object-cover"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-0 flex items-center justify-center bg-black/25"
+              >
+                <Play className="h-6 w-6 fill-white text-white" />
+              </span>
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[12px] font-medium uppercase tracking-[0.1em] text-white/60">
+                Watch the video
+              </span>
+              <span className="mt-1 block text-[15px] font-medium leading-snug text-white">
+                {FLAGSHIP_VIDEO_PROOF_LINE}
+              </span>
+            </span>
+          </Link>
         </aside>
       </div>
     </section>

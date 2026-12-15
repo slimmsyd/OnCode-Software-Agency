@@ -1,7 +1,15 @@
 import { Check } from "lucide-react";
+import Link from "next/link";
 import RedesignNav from "../RedesignNav";
 import RedesignFooter from "../RedesignFooter";
 import { sharpButtonClass, sharpButtonOnDarkClass } from "../sharp-button";
+import { FLAGSHIP_VIDEO_SLUG } from "../../../videos/featured-video";
+import {
+  formatDuration,
+  getPublishedVideoBySlug,
+  videoPath,
+} from "../../../videos/videos";
+import VideoFacade from "../videos/VideoFacade";
 import PilotTelemetryLedger from "./PilotTelemetryLedger";
 import CreatorBookingSection from "./CreatorBookingSection";
 import {
@@ -21,6 +29,8 @@ const OPERATING_INVARIANTS = [
 ] as const;
 
 export default function CreatorDistributionPage() {
+  const flagshipVideo = getPublishedVideoBySlug(FLAGSHIP_VIDEO_SLUG);
+
   return (
     <div className="min-h-screen bg-white text-[#111111]">
       <RedesignNav variant="inner" />
@@ -179,6 +189,71 @@ export default function CreatorDistributionPage() {
 
         {/* 3. The Memorable Band: 26-Day Pilot Telemetry Ledger */}
         <PilotTelemetryLedger />
+
+        {/* 3b. Watch the strategy behind the pilot */}
+        {flagshipVideo && (
+          <section
+            aria-labelledby="creator-video-heading"
+            data-screen-label="Creator Distribution Video"
+            className="border-b border-black/10 bg-white px-6 py-20 sm:py-24"
+          >
+            <div className="mx-auto grid max-w-[1100px] grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+              <div>
+                <p className="mb-4 text-[13px] font-medium tracking-[0.04em] text-[#6b7280]">
+                  Watch the strategy
+                </p>
+                <h2
+                  id="creator-video-heading"
+                  className="text-[#111111]"
+                  style={{
+                    fontSize: "clamp(30px, 4vw, 44px)",
+                    fontWeight: 300,
+                    lineHeight: 1.08,
+                    letterSpacing: "-0.025em",
+                    margin: "0 0 16px",
+                  }}
+                >
+                  How we got 202,671 organic views in 26 days.
+                </h2>
+                <p
+                  className="max-w-[54ch] text-[#4b5563]"
+                  style={{
+                    fontSize: 16,
+                    lineHeight: 1.65,
+                    margin: "0 0 24px",
+                    textWrap: "pretty",
+                  }}
+                >
+                  Sydney walks through the clipping strategy, how to qualify a
+                  creator, and how AI agents cut the clips. About 4 hours of
+                  hands-on setup, then roughly 30 to 45 minutes a week across
+                  three accounts.
+                </p>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link
+                    href={videoPath(flagshipVideo.slug)}
+                    className="inline-flex min-h-11 cursor-pointer items-center justify-center border border-[#111111] bg-[#111111] px-5 text-[12px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 ease-out hover:bg-[#262626] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                  >
+                    Watch the full video
+                  </Link>
+                  <Link href="/videos" className={`px-5 ${sharpButtonClass}`}>
+                    All videos
+                  </Link>
+                </div>
+              </div>
+              <VideoFacade
+                youtubeId={flagshipVideo.youtubeId}
+                slug={flagshipVideo.slug}
+                title={flagshipVideo.youtubeTitle}
+                thumbnailSrc={flagshipVideo.thumbnail.src}
+                thumbnailAlt={flagshipVideo.thumbnail.alt}
+                durationLabel={formatDuration(flagshipVideo.durationSeconds)}
+                source="creator_distribution_page"
+                playerId="creator-video-player"
+              />
+            </div>
+          </section>
+        )}
 
         {/* 4. Sequential 5-Stage Pipeline */}
         <section

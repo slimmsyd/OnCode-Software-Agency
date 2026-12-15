@@ -1,0 +1,17 @@
+# OnCode
+
+> OnCode is a US AI and custom software agency. We build websites, web applications, custom software, and AI agent workflows for businesses with real operations, and we manage what we ship after launch.
+
+## Services
+
+- [Creator Distribution](https://www.0ncode.com/creator-distribution): Automated short-form clipping and A/B testing for creators, starting at $1,000/month.
+- [AI Automation Consultant](https://www.0ncode.com/ai-automation-consultant): AI automation consulting for B2B and B2G operations.
+- [AI Automation for Local Businesses](https://www.0ncode.com/ai-automation-local-business): AI automation for small businesses in the DMV.
+- [Email Triage for Facilities](https://www.0ncode.com/email-triage): How a facilities desk keeps its inbox at 20 threads or fewer.
+- [Work](https://www.0ncode.com/work): Case studies and client projects.
+- [Resources](https://www.0ncode.com/resources): Tools and guides.
+
+## Videos
+
+- [OnCode Videos](https://www.0ncode.com/videos): All OnCode video walkthroughs.
+- [How to earn money clipping videos for creators](https://www.0ncode.com/videos/earn-money-clipping-for-creators): Learn the clipping strategy that earned 202,671 organic views in 26 days: qualify a creator, build leverage with free clips, and pitch a paid deal.

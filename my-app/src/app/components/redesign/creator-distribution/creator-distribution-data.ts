@@ -87,6 +87,9 @@ export function formatWhole(value: number): string {
   return Math.round(value).toLocaleString("en-US");
 }
 
+/** Single canonical stat wording used across pages, FAQs, and cross-posts. */
+export const PILOT_STAT_LINE = `In a ${PILOT_SNAPSHOT.days}-day pilot, a brand-new clip channel with ${PILOT_SNAPSHOT.startingFollowers} followers and $${PILOT_SNAPSHOT.adSpendUsd} ad spend earned ${formatWhole(PILOT_SNAPSHOT.totalViews)} organic views.`;
+
 export function formatOneDecimal(value: number): string {
   return value.toLocaleString("en-US", {
     minimumFractionDigits: 1,
